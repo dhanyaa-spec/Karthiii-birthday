@@ -1,0 +1,1190 @@
+
+/* ==========================================
+   KARTHIII'S BIRTHDAY SURPRISE WEBSITE
+   BLACK ❤️ RED AESTHETIC EDITION
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --card: #191919;
+    --red: #e51b3e;
+    --bright-red: #ff3659;
+    --light-red: #ff9aaa;
+    --white: #ffffff;
+    --muted: #c8c8c8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #321018 0%, transparent 45%),
+        linear-gradient(135deg, #080808, #151015, #080808);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================
+   BACKGROUND STARS & CONFETTI
+========================================== */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ff526b;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff3659;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 9px;
+    height: 14px;
+    background: var(--red);
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+nav {
+    width: 100%;
+    min-height: 72px;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid rgba(255, 50, 80, 0.15);
+    background: rgba(8, 8, 8, 0.7);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: var(--bright-red);
+}
+
+/* ==========================================
+   GENERAL LAYOUT
+========================================== */
+
+main {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 65px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--bright-red);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 7vw, 5.3rem);
+    line-height: 1.15;
+    margin: 22px 0;
+    color: white;
+}
+
+h1 span {
+    color: var(--bright-red);
+    text-shadow: 0 0 25px rgba(255, 40, 80, 0.25);
+}
+
+h2 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.intro {
+    max-width: 750px;
+    margin: 20px auto 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border: 1px solid #ff526b;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #b80e30, #ed2447);
+    color: white;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(229, 27, 62, 0.2);
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #ed2447, #ff4966);
+    box-shadow: 0 12px 30px rgba(229, 27, 62, 0.4);
+}
+
+/* ==========================================
+   PASSWORD SCREEN
+========================================== */
+
+.password-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.password-card {
+    width: min(450px, 100%);
+    padding: 45px 35px;
+    background: linear-gradient(145deg, #1c1517, #0d0d0d);
+    border: 1px solid rgba(255, 54, 89, 0.5);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(229, 27, 62, 0.12);
+    animation: appear 0.8s ease;
+}
+
+.password-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.password-card h2 {
+    font-size: 2rem;
+    color: var(--bright-red);
+}
+
+.password-card p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.password-hint {
+    color: var(--light-red) !important;
+    font-size: 0.9rem;
+}
+
+#password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#password-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #6b2735;
+    background: #080808;
+    color: white;
+    text-align: center;
+    font-size: 1rem;
+    outline: none;
+}
+
+#password-input:focus {
+    border-color: var(--bright-red);
+    box-shadow: 0 0 12px rgba(255, 54, 89, 0.2);
+}
+
+.password-error {
+    display: none;
+    color: #ff637c !important;
+}
+
+.password-footer {
+    margin-top: 25px;
+    color: #a5a5a5;
+    font-size: 0.85rem;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   HOME PAGE
+========================================== */
+
+.hero {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero .intro {
+    max-width: 720px;
+}
+
+.hero > p:not(.intro) {
+    color: var(--light-red);
+}
+
+/* ==========================================
+   SURPRISE / GIFT PAGE
+========================================== */
+
+.gift-container {
+    text-align: center;
+    margin: 45px auto;
+}
+
+.gift {
+    display: inline-block;
+    font-size: 8rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    animation: giftBounce 2s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.12);
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.reveal {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #211317, #0c0c0c);
+    border: 1px solid #8c1c32;
+    border-radius: 22px;
+    box-shadow: 0 0 25px rgba(229, 27, 62, 0.1);
+}
+
+.reveal h2 {
+    color: var(--bright-red);
+}
+
+.reveal p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+/* ==========================================
+   CLASSMATES' MESSAGE WALL
+   DARK SCRAPBOOK EDITION ❤️
+========================================== */
+
+.classmates-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 20px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.classmates-page > h2 {
+    color: var(--bright-red);
+}
+
+/* Large draggable scrapbook area */
+
+.messages-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 2500px;
+    margin: 45px auto;
+    padding: 10px;
+}
+
+/* ==========================================
+   SCRAPBOOK PAPER CARDS
+========================================== */
+
+.messages-container .message-card {
+    position: absolute;
+    width: 31%;
+    padding: 38px 27px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 15%,
+            rgba(255, 255, 255, 0.055),
+            transparent 45%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.012) 0px,
+            rgba(255, 255, 255, 0.012) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        linear-gradient(145deg, #242021, #141112);
+
+    color: white;
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    /* Irregular handmade paper edges */
+
+    clip-path: polygon(
+        1% 2%,
+        5% 0%,
+        18% 1%,
+        31% 0%,
+        48% 1%,
+        63% 0%,
+        79% 1%,
+        96% 0%,
+        100% 4%,
+        99% 20%,
+        100% 39%,
+        99% 58%,
+        100% 76%,
+        98% 98%,
+        81% 99%,
+        63% 100%,
+        45% 99%,
+        27% 100%,
+        3% 98%,
+        0% 91%,
+        1% 72%,
+        0% 51%,
+        1% 30%
+    );
+
+    filter: drop-shadow(5px 10px 12px rgba(0, 0, 0, 0.5));
+
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    z-index: 1;
+    transition: filter 0.25s ease;
+}
+
+/* Inner stitched scrapbook border */
+
+.messages-container .message-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(255, 110, 130, 0.38);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Little red heart seal decoration */
+
+.messages-container .message-card::after {
+    content: "♥";
+    position: absolute;
+    top: 13px;
+    right: 22px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #ff4966, #a90f2c);
+    color: #fff;
+
+    font-size: 17px;
+    border-radius: 50%;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.4),
+        0 0 12px rgba(255, 54, 89, 0.25);
+
+    transform: rotate(12deg);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Message text */
+
+.messages-container .message-card p {
+    position: relative;
+    z-index: 2;
+
+    color: #eee5e5;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.85;
+
+    white-space: pre-line;
+    margin: 18px 0 22px;
+}
+
+/* Sender name */
+
+.messages-container .message-card h3 {
+    position: relative;
+    z-index: 2;
+
+    color: #ff7188;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-style: italic;
+    text-align: right;
+
+    margin-top: 22px;
+}
+
+/* Hide old number labels */
+
+.message-number {
+    display: none !important;
+}
+
+/* ==========================================
+   SCATTERED SCRAPBOOK ARRANGEMENT
+========================================== */
+
+.card-one {
+    left: 2%;
+    top: 25px;
+    width: 34% !important;
+    transform: rotate(-3deg);
+}
+
+.card-two {
+    left: 62%;
+    top: 45px;
+    width: 32% !important;
+    transform: rotate(3deg);
+}
+
+.card-three {
+    left: 36%;
+    top: 350px;
+    width: 29% !important;
+    transform: rotate(2deg);
+}
+
+.card-four {
+    left: 2%;
+    top: 440px;
+    width: 30% !important;
+    transform: rotate(3deg);
+}
+
+.card-five {
+    left: 70%;
+    top: 455px;
+    width: 27% !important;
+    transform: rotate(-3deg);
+}
+
+.card-six {
+    left: 35%;
+    top: 740px;
+    width: 38% !important;
+    transform: rotate(-2deg);
+}
+
+.card-seven {
+    left: 2%;
+    top: 970px;
+    width: 36% !important;
+    transform: rotate(-3deg);
+}
+
+.card-eight {
+    left: 58%;
+    top: 1190px;
+    width: 38% !important;
+    transform: rotate(3deg);
+}
+
+.card-nine {
+    left: 10%;
+    top: 1460px;
+    width: 32% !important;
+    transform: rotate(2deg);
+}
+
+/* ==========================================
+   HOVER & DRAGGING EFFECTS
+========================================== */
+
+.messages-container .message-card:hover {
+    filter: drop-shadow(
+        7px 14px 18px rgba(229, 27, 62, 0.25)
+    );
+    z-index: 5;
+}
+
+.messages-container .message-card.dragging {
+    cursor: grabbing;
+    z-index: 100 !important;
+
+    transform: rotate(0deg) scale(1.04);
+
+    filter: drop-shadow(
+        8px 18px 22px rgba(229, 27, 62, 0.35)
+    );
+
+    transition: none;
+}
+
+/* ==========================================
+   ENDING SECTION
+========================================== */
+
+.messages-ending {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin: 65px auto 20px;
+    padding: 35px 20px;
+    background: linear-gradient(145deg, #171717, #090909);
+    border: 1px solid #a71932;
+    border-radius: 28px;
+    box-shadow: 0 0 30px rgba(220, 20, 50, 0.12);
+}
+
+.messages-ending .eyebrow {
+    color: var(--bright-red);
+}
+
+.messages-ending .btn {
+    margin-top: 20px;
+}
+
+.ending-note {
+    margin-top: 30px;
+    color: var(--light-red);
+    font-style: italic;
+}
+
+/* ==========================================
+   OLD LETTER PAGE SUPPORT
+========================================== */
+
+.letter {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 40px;
+    background: linear-gradient(145deg, #1d1517, #0c0c0c);
+    border: 1px solid #a71932;
+    border-radius: 20px;
+    color: #eeeeee;
+    line-height: 1.9;
+}
+
+.salute {
+    color: var(--bright-red);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   BLACK FOREST FINALE
+========================================== */
+
+.finale-page {
+    text-align: center;
+    padding: 25px 20px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.finale-page > h2 {
+    color: var(--bright-red);
+}
+
+.cake-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 330px;
+    margin: 20px auto;
+}
+
+.black-forest-cake {
+    position: relative;
+    width: 290px;
+    height: 245px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+    transition: transform 0.3s ease;
+}
+
+.black-forest-cake:hover {
+    transform: scale(1.04);
+}
+
+.candles {
+    position: absolute;
+    top: 0;
+    display: flex;
+    gap: 38px;
+    z-index: 5;
+}
+
+.candle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.candle-stick {
+    width: 11px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 5px,
+        #d71938 5px,
+        #d71938 10px
+    );
+    border-radius: 4px;
+}
+
+.flame {
+    width: 15px;
+    height: 23px;
+    margin-bottom: 3px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: #ffb52e;
+    box-shadow: 0 0 12px #ff8c00, 0 0 25px #ff3c00;
+    animation: candleGlow 0.8s infinite alternate;
+}
+
+@keyframes candleGlow {
+    from {
+        transform: rotate(-45deg) scale(0.9);
+    }
+
+    to {
+        transform: rotate(-45deg) scale(1.12);
+    }
+}
+
+.cake-top {
+    position: relative;
+    width: 230px;
+    height: 43px;
+    background: #f7e4df;
+    border: 5px solid #5b241d;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.cherry {
+    position: absolute;
+    font-size: 23px;
+}
+
+.cherry-one {
+    left: 35px;
+    top: -14px;
+}
+
+.cherry-two {
+    left: 98px;
+    top: -19px;
+}
+
+.cherry-three {
+    right: 30px;
+    top: -12px;
+}
+
+.cream {
+    position: absolute;
+    width: 25px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    bottom: 5px;
+}
+
+.cream-one {
+    left: 50px;
+}
+
+.cream-two {
+    right: 48px;
+}
+
+.cake-layer {
+    width: 220px;
+    position: relative;
+    background: linear-gradient(90deg, #32110e, #6d3025, #421812);
+    border-left: 4px solid #2a0b09;
+    border-right: 4px solid #2a0b09;
+}
+
+.layer-top {
+    height: 42px;
+    margin-top: -3px;
+    z-index: 2;
+}
+
+.chocolate-drip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15px;
+    background: #24100d;
+    border-radius: 0 0 12px 12px;
+}
+
+.cream-layer {
+    width: 220px;
+    height: 13px;
+    background: #fff0e8;
+    border-left: 4px solid #d6b3a6;
+    border-right: 4px solid #d6b3a6;
+    z-index: 2;
+}
+
+.layer-bottom {
+    height: 65px;
+    border-radius: 0 0 15px 15px;
+    background: linear-gradient(90deg, #280d0a, #7b382a, #32100c);
+}
+
+.chocolate-shavings {
+    display: block;
+    text-align: center;
+    padding-top: 19px;
+    font-size: 15px;
+}
+
+.cake-plate {
+    width: 270px;
+    height: 17px;
+    margin-top: -2px;
+    background: linear-gradient(#eeeeee, #999999);
+    border-radius: 50%;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+.finale-page .hint {
+    color: var(--light-red);
+    margin: 15px auto 35px;
+    font-size: 1rem;
+}
+
+.finale-page #finalMessage {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px 25px;
+    background: linear-gradient(145deg, #1a1012, #080808);
+    border: 1px solid #b51c38;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(220, 20, 50, 0.15);
+}
+
+.finale-page #finalMessage p {
+    line-height: 1.8;
+    color: #eeeeee;
+    margin: 15px 0;
+}
+
+.black-forest-cake.blown .flame {
+    display: none;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 25px 15px;
+    text-align: center;
+    color: #a9a9a9;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 50, 80, 0.15);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 750px) {
+
+    main {
+        padding: 45px 0;
+    }
+
+    .classmates-page {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .messages-container {
+        min-height: 2850px;
+        margin: 30px auto;
+    }
+
+    .messages-container .message-card {
+        width: 78% !important;
+        padding: 35px 23px 25px;
+    }
+
+    .card-one {
+        left: 2%;
+        top: 20px;
+    }
+
+    .card-two {
+        left: 18%;
+        top: 300px;
+    }
+
+    .card-three {
+        left: 3%;
+        top: 570px;
+    }
+
+    .card-four {
+        left: 17%;
+        top: 850px;
+    }
+
+    .card-five {
+        left: 2%;
+        top: 1130px;
+    }
+
+    .card-six {
+        left: 15%;
+        top: 1400px;
+    }
+
+    .card-seven {
+        left: 2%;
+        top: 1740px;
+    }
+
+    .card-eight {
+        left: 15%;
+        top: 2050px;
+    }
+
+    .card-nine {
+        left: 3%;
+        top: 2400px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    nav {
+        padding: 16px 5%;
+    }
+
+    .brand {
+        font-size: 1.1rem;
+    }
+
+    .password-card {
+        padding: 35px 20px;
+    }
+
+    .messages-container {
+        min-height: 3100px;
+    }
+
+    .messages-container .message-card {
+        width: 88% !important;
+        padding: 35px 22px 25px;
+    }
+
+    .card-one {
+        left: 1%;
+        top: 20px;
+    }
+
+    .card-two {
+        left: 10%;
+        top: 330px;
+    }
+
+    .card-three {
+        left: 1%;
+        top: 650px;
+    }
+
+    .card-four {
+        left: 10%;
+        top: 960px;
+    }
+
+    .card-five {
+        left: 1%;
+        top: 1270px;
+    }
+
+    .card-six {
+        left: 8%;
+        top: 1570px;
+    }
+
+    .card-seven {
+        left: 1%;
+        top: 1940px;
+    }
+
+    .card-eight {
+        left: 8%;
+        top: 2270px;
+    }
+
+    .card-nine {
+        left: 1%;
+        top: 2650px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .black-forest-cake {
+        transform: scale(0.85);
+    }
+
+    .black-forest-cake:hover {
+        transform: scale(0.88);
+    }
+}
+
+/* ==========================================
+   EXTRA ANONYMOUS SCRAPBOOK CARDS
+   MESSAGES 10 TO 14
+========================================== */
+
+.card-ten {
+    left: 68%;
+    top: 760px;
+    width: 28% !important;
+    transform: rotate(3deg);
+}
+
+.card-eleven {
+    left: 5%;
+    top: 1780px;
+    width: 34% !important;
+    transform: rotate(-2deg);
+}
+
+.card-twelve {
+    left: 61%;
+    top: 1910px;
+    width: 34% !important;
+    transform: rotate(3deg);
+}
+
+.card-thirteen {
+    left: 35%;
+    top: 2250px;
+    width: 32% !important;
+    transform: rotate(-3deg);
+}
+
+.card-fourteen {
+    left: 5%;
+    top: 2650px;
+    width: 36% !important;
+    transform: rotate(2deg);
+}
+
+/* Mobile positions for all 14 messages */
+
+@media (max-width: 750px) {
+
+    .messages-container {
+        min-height: 4500px;
+    }
+
+    .card-ten {
+        left: 15%;
+        top: 2700px;
+    }
+
+    .card-eleven {
+        left: 2%;
+        top: 3000px;
+    }
+
+    .card-twelve {
+        left: 15%;
+        top: 3300px;
+    }
+
+    .card-thirteen {
+        left: 2%;
+        top: 3600px;
+    }
+
+    .card-fourteen {
+        left: 10%;
+        top: 3900px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .messages-container {
+        min-height: 4750px;
+    }
+
+    .card-ten {
+        left: 1%;
+        top: 2970px;
+    }
+
+    .card-eleven {
+        left: 10%;
+        top: 3270px;
+    }
+
+    .card-twelve {
+        left: 1%;
+        top: 3570px;
+    }
+
+    .card-thirteen {
+        left: 10%;
+        top: 3870px;
+    }
+
+    .card-fourteen {
+        left: 1%;
+        top: 4170px;
+    }
+}

@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Surprise for Karthiii 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="stars"></div>
+  <div id="confetti"></div>
+
+  <!-- PASSWORD SCREEN -->
+  <section id="password-screen" class="password-screen">
+
+    <div class="password-card">
+
+      <div class="password-icon">🔐</div>
+
+      <div class="eyebrow">A little surprise awaits</div>
+
+      <h2>Hey, Birthday Boy! 💗</h2>
+
+      <p>
+        Before entering, prove that you're the birthday
+        boy himself!
+      </p>
+
+      <p class="password-hint">
+        Hint: The day you came into this world 😉
+      </p>
+
+      <form id="password-form" onsubmit="unlockWebsite(event)">
+
+        <input
+          type="password"
+          id="password-input"
+          placeholder="Enter your birthday password"
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit" class="btn">
+          Unlock My Surprise 🔓
+        </button>
+
+      </form>
+
+      <p id="password-error" class="password-error">
+        Oops! That's not the right password. Try again! 💗
+      </p>
+
+      <div class="password-footer">
+        Made with love, just for you ✨
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN WEBSITE -->
+  <div id="site-content" hidden>
+
+    <nav>
+      <a class="brand" href="index.html">✦ A Little Magic</a>
+    </nav>
+
+    <main class="hero">
+
+      <div class="eyebrow">
+        🌍 A special day for someone special
+      </div>
+
+      <h1>
+        Happy Birthday,<br>
+        <span>Karthiii! 💗</span>
+      </h1>
+
+      <p class="intro">
+        Today isn't just another day.
+        It's the day our favourite headache was born! 😂
+
+        Get ready for a little surprise filled with
+        memories, laughter, wishes and lots of love
+        from your people.
+      </p>
+
+      <a href="surprise.html" class="btn">
+        Open Your Surprise 🎁
+      </a>
+
+      <p style="margin-top:25px">
+        Made specially for you, with love! 💜
+      </p>
+
+    </main>
+
+    <footer>
+      A little magic, a lot of memories and endless friendship ✨
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
